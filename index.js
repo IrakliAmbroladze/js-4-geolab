@@ -6,8 +6,10 @@ content.appendChild(ul);
 
 items.forEach((item) => {
   const li = document.createElement("li");
-  const button = "<button id=`btn-${item}`>x</button>";
-  const newLi = ul.appendChild(li);
-  newLi.innerHTML = item + " " + button;
-  const btn = document.getElementById(`btn-${item}`);
+  li.id = `li-${item}`;
+  const btn = document.createElement("button");
+  btn.id = `btn-${item}`;
+  ul.appendChild(li).innerHTML = item;
+
+  ul.appendChild(btn).textContent = "X";
 });
